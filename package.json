@@ -1,0 +1,27 @@
+{
+  "name": "elibrary",
+  "version": "1.0.0",
+  "description": "E-Library and E-Book management system with online PDF reader",
+  "main": "server/src/index.js",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node --watch server/src/index.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "elibrary",
+    "ebook",
+    "library",
+    "pdf-reader"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1"
+  }
+}

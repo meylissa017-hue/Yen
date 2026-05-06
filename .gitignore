@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+server/data/
+server/uploads/books/*
+server/uploads/covers/*
+!server/uploads/books/.gitkeep
+!server/uploads/covers/.gitkeep
+.DS_Store
