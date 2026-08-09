@@ -1,0 +1,25 @@
+{
+  "name": "yen-sijil-email",
+  "version": "1.0.0",
+  "description": "Jana sijil PDF dan hantar email pukal (sehingga 500+ penerima)",
+  "main": "server/src/index.js",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node --watch server/src/index.js",
+    "demo-csv": "node scripts/make-demo-csv.js",
+    "test:cert": "node scripts/test-cert.js",
+    "test:queue": "node scripts/test-queue.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^2.0.1",
+    "nodemailer": "^6.9.15",
+    "pdfkit": "^0.15.0",
+    "uuid": "^10.0.0"
+  }
+}
