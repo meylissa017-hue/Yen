@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yen · Sijil & Email Pukal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="bg-atmosphere" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark">Yen</span>
+        <span class="brand-sub">Sijil & Email Pukal</span>
+      </div>
+      <div class="meta-pill" id="metaInfo">Memuatkan…</div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>Jana sijil, hantar sehingga 500 email dalam satu kerja.</h1>
+        <p>
+          Muat naik senarai penerima, jana PDF automatik, kemudian hantar lampiran
+          secara pukal dengan kawalan concurrency yang stabil.
+        </p>
+      </section>
+
+      <section class="panel" id="createPanel">
+        <h2>1. Cipta kempen</h2>
+        <form id="createForm" class="grid-form">
+          <label>
+            Penganjur / jenama
+            <input name="organizer" value="Yen" required />
+          </label>
+          <label>
+            Nama program / acara
+            <input name="event_name" placeholder="Bengkel Kecerdasan Digital 2026" required />
+          </label>
+          <label>
+            Tarikh
+            <input name="event_date" type="date" required />
+          </label>
+          <label>
+            Tajuk sampingan
+            <input name="title" placeholder="Sijil penyertaan" />
+          </label>
+          <label class="full">
+            Subjek email
+            <input name="email_subject" value="Sijil penyertaan: {{event}}" />
+          </label>
+          <label class="full">
+            Isi email
+            <textarea name="email_body" rows="5">Assalamualaikum / Salam sejahtera {{nama}},
+
+Syabas! Sijil untuk {{event}} ({{tarikh}}) dilampirkan bersama e-mel ini.
+
+Terima kasih.
+Pihak Penganjur</textarea>
+          </label>
+          <div class="full actions">
+            <button type="submit" class="btn primary">Cipta kempen</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" id="campaignPanel" hidden>
+        <div class="panel-head">
+          <h2 id="campaignTitle">Kempen</h2>
+          <span class="status" id="campaignStatus">draft</span>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <strong>Muat naik CSV</strong>
+            <p>Lajur wajib: <code>nama,email</code>. Sokongan sehingga 2000 baris.</p>
+            <input type="file" id="csvFile" accept=".csv,text/csv" />
+            <button type="button" class="btn" id="uploadBtn">Muat naik penerima</button>
+            <p class="hint" id="uploadHint"></p>
+          </li>
+          <li>
+            <strong>Jana sijil PDF</strong>
+            <p>Setiap penerima dapat satu sijil A4 landscape.</p>
+            <button type="button" class="btn primary" id="generateBtn">Jana semua sijil</button>
+          </li>
+          <li>
+            <strong>Hantar email pukal</strong>
+            <p>
+              Sistem hantar dengan beberapa pekerja serentak (bukan 500 SMTP sekali gus)
+              supaya stabil dan kurang kena rate-limit.
+            </p>
+            <button type="button" class="btn accent" id="sendBtn">Hantar semua email</button>
+          </li>
+        </ol>
+
+        <div class="progress-block" id="progressBlock" hidden>
+          <div class="progress-label">
+            <span id="progressText">0 / 0</span>
+            <span id="progressMeta"></span>
+          </div>
+          <div class="bar"><div class="bar-fill" id="progressFill"></div></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Sijil</th>
+                <th>Email status</th>
+              </tr>
+            </thead>
+            <tbody id="recipientRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Kempen lepas</h2>
+        <ul class="campaign-list" id="campaignList"></ul>
+      </section>
+    </main>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>
